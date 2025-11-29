@@ -1,0 +1,1174 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={TP2},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{TP2}
+\author{}
+\date{\vspace{-2.5em}2025-11-28}
+
+\begin{document}
+\maketitle
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{packages }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"skimr"}\NormalTok{, }\StringTok{"sp"}\NormalTok{, }\StringTok{"tidyverse"}\NormalTok{, }\StringTok{"tidymodels"}\NormalTok{, }\StringTok{"janitor"}\NormalTok{, }\StringTok{"caret"}\NormalTok{, }\StringTok{"pROC"}\NormalTok{, }\StringTok{"glmnet"}\NormalTok{, }\StringTok{"MLmetrics"}\NormalTok{,}\StringTok{"yardstick"}\NormalTok{)}
+\ControlFlowTok{for}\NormalTok{(pckgs }\ControlFlowTok{in}\NormalTok{ packages)\{}
+  \ControlFlowTok{if}\NormalTok{ (}\SpecialCharTok{!}\FunctionTok{requireNamespace}\NormalTok{(pckgs, }\AttributeTok{quietly =} \ConstantTok{TRUE}\NormalTok{)) \{}
+  \FunctionTok{install.packages}\NormalTok{(pckgs)}
+\NormalTok{  \}}
+  \FunctionTok{library}\NormalTok{(pckgs, }\AttributeTok{character.only =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: le package 'skimr' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'sp' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'tidyverse' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'tibble' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'tidyr' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'readr' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'purrr' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'dplyr' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'stringr' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'forcats' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'lubridate' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## -- Attaching core tidyverse packages ------------------------ tidyverse 2.0.0 --
+## v dplyr     1.1.4     v readr     2.1.5
+## v forcats   1.0.1     v stringr   1.6.0
+## v ggplot2   4.0.1     v tibble    3.3.0
+## v lubridate 1.9.4     v tidyr     1.3.1
+## v purrr     1.2.0     
+## -- Conflicts ------------------------------------------ tidyverse_conflicts() --
+## x dplyr::filter() masks stats::filter()
+## x dplyr::lag()    masks stats::lag()
+## i Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'tidymodels' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## -- Attaching packages -------------------------------------- tidymodels 1.4.1 --
+## v broom        1.0.10         v rsample      1.3.1     
+## v dials        1.4.2          v tailor       0.1.0     
+## v infer        1.0.9          v tune         2.0.1     
+## v modeldata    1.5.1          v workflows    1.3.0     
+## v parsnip      1.3.3          v workflowsets 1.1.1     
+## v recipes      1.3.1.9000     v yardstick    1.3.2
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'broom' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'dials' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'scales' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'infer' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'modeldata' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'parsnip' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'rsample' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'tailor' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'tune' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'workflows' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'workflowsets' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'yardstick' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## -- Conflicts ----------------------------------------- tidymodels_conflicts() --
+## x scales::discard() masks purrr::discard()
+## x dplyr::filter()   masks stats::filter()
+## x recipes::fixed()  masks stringr::fixed()
+## x dplyr::lag()      masks stats::lag()
+## x yardstick::spec() masks readr::spec()
+## x recipes::step()   masks stats::step()
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'janitor' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## 
+## Attachement du package : 'janitor'
+## 
+## Les objets suivants sont masqués depuis 'package:stats':
+## 
+##     chisq.test, fisher.test
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'caret' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Le chargement a nécessité le package : lattice
+## 
+## Attachement du package : 'caret'
+## 
+## Les objets suivants sont masqués depuis 'package:yardstick':
+## 
+##     precision, recall, sensitivity, specificity
+## 
+## L'objet suivant est masqué depuis 'package:rsample':
+## 
+##     calibration
+## 
+## L'objet suivant est masqué depuis 'package:purrr':
+## 
+##     lift
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'pROC' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Type 'citation("pROC")' for a citation.
+## 
+## Attachement du package : 'pROC'
+## 
+## Les objets suivants sont masqués depuis 'package:stats':
+## 
+##     cov, smooth, var
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'glmnet' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Le chargement a nécessité le package : Matrix
+## 
+## Attachement du package : 'Matrix'
+## 
+## Les objets suivants sont masqués depuis 'package:tidyr':
+## 
+##     expand, pack, unpack
+## 
+## Loaded glmnet 4.1-10
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: le package 'MLmetrics' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## 
+## Attachement du package : 'MLmetrics'
+## 
+## Les objets suivants sont masqués depuis 'package:caret':
+## 
+##     MAE, RMSE
+## 
+## L'objet suivant est masqué depuis 'package:base':
+## 
+##     Recall
+\end{verbatim}
+
+Importer les données
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df }\OtherTok{\textless{}{-}} \FunctionTok{read\_csv}\NormalTok{(}\StringTok{"./Data\_YT/Data\_YT/df\_syn\_eng.csv"}\NormalTok{,}
+               \AttributeTok{col\_types =}\StringTok{"iDiciiiicccciccdccddii"}\NormalTok{)}
+\NormalTok{df}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 54,000 x 22
+##    `Declaration ID` Date       `Office ID` `Process Type` `Import Type`
+##               <int> <date>           <int> <chr>                  <int>
+##  1         97061800 2020-01-01          30 B                         11
+##  2         85945189 2020-01-01          40 B                         11
+##  3         77854751 2020-01-01          20 B                         11
+##  4         46925060 2020-01-01          40 B                         11
+##  5         34131149 2020-01-01          20 B                         11
+##  6         38459034 2020-01-01          40 B                         11
+##  7         69602841 2020-01-01          40 B                         11
+##  8         94070719 2020-01-01          10 B                         80
+##  9         28079013 2020-01-01          13 B                         11
+## 10         66853714 2020-01-01          30 B                         11
+## # i 53,990 more rows
+## # i 17 more variables: `Import Use` <int>, `Payment Type` <int>,
+## #   `Mode of Transport` <int>, `Declarant ID` <chr>, `Importer ID` <chr>,
+## #   `Seller ID` <chr>, `Courier ID` <chr>, `HS6 Code` <int>,
+## #   `Country of Departure` <chr>, `Country of Origin` <chr>, `Tax Rate` <dbl>,
+## #   `Tax Type` <chr>, `Country of Origin Indicator` <chr>, `Net Mass` <dbl>,
+## #   `Item Price` <dbl>, Fraud <int>, `Critical Fraud` <int>
+\end{verbatim}
+
+\subsection{Organisation de données}\label{organisation-de-donnuxe9es}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df }\OtherTok{\textless{}{-}}\NormalTok{ df }\SpecialCharTok{|\textgreater{}} 
+\NormalTok{  janitor}\SpecialCharTok{::}\FunctionTok{clean\_names}\NormalTok{()}
+  
+\FunctionTok{glimpse}\NormalTok{(df)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Rows: 54,000
+## Columns: 22
+## $ declaration_id              <int> 97061800, 85945189, 77854751, 46925060, 34~
+## $ date                        <date> 2020-01-01, 2020-01-01, 2020-01-01, 2020-~
+## $ office_id                   <int> 30, 40, 20, 40, 20, 40, 40, 10, 13, 30, 20~
+## $ process_type                <chr> "B", "B", "B", "B", "B", "B", "B", "B", "B~
+## $ import_type                 <int> 11, 11, 11, 11, 11, 11, 11, 80, 11, 11, 11~
+## $ import_use                  <int> 21, 21, 21, 21, 21, 21, 21, 26, 21, 21, 21~
+## $ payment_type                <int> 11, 11, 11, 43, 11, 11, 43, 11, 11, 11, 11~
+## $ mode_of_transport           <int> 10, 40, 40, 40, 10, 10, 40, 40, 40, 40, 10~
+## $ declarant_id                <chr> "ZZR1LT6", "SWF9S4X", "X4XT6P8", "K7LCQTZ"~
+## $ importer_id                 <chr> "QLRUBN9", "7JD1S2X", "WI9O3I5", "6LI9721"~
+## $ seller_id                   <chr> "0VKY2BR", "8WDKMC6", "4DT3246", "PKUOG2P"~
+## $ courier_id                  <chr> NA, NA, NA, NA, NA, NA, NA, "W6UCD9", "HE8~
+## $ hs6_code                    <int> 440890, 690722, 620822, 940350, 71080, 851~
+## $ country_of_departure        <chr> "BE", "CN", "CN", "VN", "VN", "SG", "AZ", ~
+## $ country_of_origin           <chr> "BE", "CN", "CN", "VN", "VN", "CN", "DE", ~
+## $ tax_rate                    <dbl> 0.0, 8.0, 5.2, 0.0, 27.0, 0.0, 6.5, 12.0, ~
+## $ tax_type                    <chr> "FEU1", "A", "FCN1", "C", "A", "C", "C", "~
+## $ country_of_origin_indicator <chr> "G", "Y", "B", "Y", "B", "S", "E", "Y", "B~
+## $ net_mass                    <dbl> 108.0, 11352.0, 20.7, 9218.0, 24000.0, 2.0~
+## $ item_price                  <dbl> 372254.40, 375751.20, 5353.02, 1477645.40,~
+## $ fraud                       <int> 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, ~
+## $ critical_fraud              <int> 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, ~
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df }\OtherTok{\textless{}{-}}\NormalTok{ df }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{mutate\_at}\NormalTok{(}\AttributeTok{.vars =} \FunctionTok{c}\NormalTok{(}\StringTok{"office\_id"}\NormalTok{, }\StringTok{"process\_type"}\NormalTok{, }\StringTok{"import\_type"}\NormalTok{, }\StringTok{"import\_use"}\NormalTok{,}
+\StringTok{"payment\_type"}\NormalTok{, }\StringTok{"mode\_of\_transport"}\NormalTok{, }\StringTok{"country\_of\_departure"}\NormalTok{,}
+\StringTok{"country\_of\_origin"}\NormalTok{, }\StringTok{"tax\_type"}\NormalTok{, }\StringTok{"country\_of\_origin\_indicator"}\NormalTok{,}
+\StringTok{"fraud"}\NormalTok{, }\StringTok{"critical\_fraud"}\NormalTok{), }\AttributeTok{.funs =}\NormalTok{ as.factor)}
+\FunctionTok{glimpse}\NormalTok{(df)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Rows: 54,000
+## Columns: 22
+## $ declaration_id              <int> 97061800, 85945189, 77854751, 46925060, 34~
+## $ date                        <date> 2020-01-01, 2020-01-01, 2020-01-01, 2020-~
+## $ office_id                   <fct> 30, 40, 20, 40, 20, 40, 40, 10, 13, 30, 20~
+## $ process_type                <fct> B, B, B, B, B, B, B, B, B, B, B, B, B, B, ~
+## $ import_type                 <fct> 11, 11, 11, 11, 11, 11, 11, 80, 11, 11, 11~
+## $ import_use                  <fct> 21, 21, 21, 21, 21, 21, 21, 26, 21, 21, 21~
+## $ payment_type                <fct> 11, 11, 11, 43, 11, 11, 43, 11, 11, 11, 11~
+## $ mode_of_transport           <fct> 10, 40, 40, 40, 10, 10, 40, 40, 40, 40, 10~
+## $ declarant_id                <chr> "ZZR1LT6", "SWF9S4X", "X4XT6P8", "K7LCQTZ"~
+## $ importer_id                 <chr> "QLRUBN9", "7JD1S2X", "WI9O3I5", "6LI9721"~
+## $ seller_id                   <chr> "0VKY2BR", "8WDKMC6", "4DT3246", "PKUOG2P"~
+## $ courier_id                  <chr> NA, NA, NA, NA, NA, NA, NA, "W6UCD9", "HE8~
+## $ hs6_code                    <int> 440890, 690722, 620822, 940350, 71080, 851~
+## $ country_of_departure        <fct> BE, CN, CN, VN, VN, SG, AZ, CN, US, CN, IT~
+## $ country_of_origin           <fct> BE, CN, CN, VN, VN, CN, DE, CN, US, CN, IT~
+## $ tax_rate                    <dbl> 0.0, 8.0, 5.2, 0.0, 27.0, 0.0, 6.5, 12.0, ~
+## $ tax_type                    <fct> FEU1, A, FCN1, C, A, C, C, FCN1, FUS1, C, ~
+## $ country_of_origin_indicator <fct> G, Y, B, Y, B, S, E, Y, B, G, E, S, G, G, ~
+## $ net_mass                    <dbl> 108.0, 11352.0, 20.7, 9218.0, 24000.0, 2.0~
+## $ item_price                  <dbl> 372254.40, 375751.20, 5353.02, 1477645.40,~
+## $ fraud                       <fct> 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, ~
+## $ critical_fraud              <fct> 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, ~
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{tibble}\NormalTok{(}\DecValTok{1}\SpecialCharTok{:}\FunctionTok{ncol}\NormalTok{(df))}\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{Name =} \FunctionTok{names}\NormalTok{(}\FunctionTok{map\_chr}\NormalTok{(df, }\ControlFlowTok{function}\NormalTok{(x) }\FunctionTok{names}\NormalTok{(}\FunctionTok{data.frame}\NormalTok{(x)))),}
+    \AttributeTok{Type =} \FunctionTok{map\_chr}\NormalTok{(df, typeof),}
+    \AttributeTok{Mean =} \FunctionTok{map\_dbl}\NormalTok{(df, }\ControlFlowTok{function}\NormalTok{(x)\{}
+            \ControlFlowTok{if}\NormalTok{(}\FunctionTok{is.numeric}\NormalTok{(x))\{}
+              \FunctionTok{mean}\NormalTok{(x, }\AttributeTok{na.rm =}\NormalTok{ T)}
+\NormalTok{            \}}\ControlFlowTok{else}\NormalTok{\{}
+            \ConstantTok{NA}
+\NormalTok{            \}}
+\NormalTok{            \}}
+\NormalTok{                  ),}
+    \AttributeTok{Prop\_miss =} \FunctionTok{map\_dbl}\NormalTok{(df, }\ControlFlowTok{function}\NormalTok{(x) }\FunctionTok{mean}\NormalTok{(}\FunctionTok{is.na}\NormalTok{(x)))}
+\NormalTok{         ) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{print}\NormalTok{(}\AttributeTok{n =}\FunctionTok{ncol}\NormalTok{(df))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 22 x 5
+##    `1:ncol(df)` Name                        Type             Mean Prop_miss
+##           <int> <chr>                       <chr>           <dbl>     <dbl>
+##  1            1 declaration_id              integer   55071711.      0     
+##  2            2 date                        double          NA       0     
+##  3            3 office_id                   integer         NA       0     
+##  4            4 process_type                integer         NA       0     
+##  5            5 import_type                 integer         NA       0     
+##  6            6 import_use                  integer         NA       0     
+##  7            7 payment_type                integer         NA       0     
+##  8            8 mode_of_transport           integer         NA       0     
+##  9            9 declarant_id                character       NA       0     
+## 10           10 importer_id                 character       NA       0     
+## 11           11 seller_id                   character       NA       0.0963
+## 12           12 courier_id                  character       NA       0.823 
+## 13           13 hs6_code                    integer     617203.      0     
+## 14           14 country_of_departure        integer         NA       0     
+## 15           15 country_of_origin           integer         NA       0     
+## 16           16 tax_rate                    double           7.43    0     
+## 17           17 tax_type                    integer         NA       0     
+## 18           18 country_of_origin_indicator integer         NA       0     
+## 19           19 net_mass                    double       26741.      0     
+## 20           20 item_price                  double     3512241.      0     
+## 21           21 fraud                       integer         NA       0     
+## 22           22 critical_fraud              integer         NA       0
+\end{verbatim}
+
+\subsection{Traitement des données}\label{traitement-des-donnuxe9es}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{skimr}\SpecialCharTok{::}\FunctionTok{skim}\NormalTok{(df)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}ll@{}}
+\caption{Data summary}\tabularnewline
+\toprule\noalign{}
+\endfirsthead
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Name & df \\
+Number of rows & 54000 \\
+Number of columns & 22 \\
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ & \\
+Column type frequency: & \\
+character & 4 \\
+Date & 1 \\
+factor & 12 \\
+numeric & 5 \\
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ & \\
+Group variables & None \\
+\end{longtable}
+
+\textbf{Variable type: character}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1944}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1389}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1944}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0556}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0556}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0833}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1528}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+skim\_variable
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+n\_missing
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+complete\_rate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+min
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+max
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+empty
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+n\_unique
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+whitespace
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+declarant\_id & 0 & 1.00 & 7 & 7 & 0 & 1238 & 0 \\
+importer\_id & 0 & 1.00 & 7 & 7 & 0 & 14482 & 0 \\
+seller\_id & 5201 & 0.90 & 7 & 7 & 0 & 12201 & 0 \\
+courier\_id & 44462 & 0.18 & 6 & 6 & 0 & 81 & 0 \\
+\end{longtable}
+
+\textbf{Variable type: Date}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1750}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1250}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1750}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1375}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1375}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1375}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1125}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+skim\_variable
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+n\_missing
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+complete\_rate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+min
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+max
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+median
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+n\_unique
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+date & 0 & 1 & 2020-01-01 & 2021-06-30 & 2020-09-15 & 547 \\
+\end{longtable}
+
+\textbf{Variable type: factor}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2523}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0901}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1261}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0721}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0811}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.3784}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+skim\_variable
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+n\_missing
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+complete\_rate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ordered
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+n\_unique
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+top\_counts
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+office\_id & 0 & 1 & FALSE & 43 & 40: 19860, 20: 16520, 30: 8642, 16:
+2802 \\
+process\_type & 0 & 1 & FALSE & 3 & B: 53992, D: 7, A: 1 \\
+import\_type & 0 & 1 & FALSE & 28 & 11: 46678, 87: 2150, 94: 1777, 15:
+954 \\
+import\_use & 0 & 1 & FALSE & 14 & 21: 49292, 11: 2471, 26: 1141, 23:
+408 \\
+payment\_type & 0 & 1 & FALSE & 10 & 11: 36476, 43: 9999, 18: 3570, 14:
+3230 \\
+mode\_of\_transport & 0 & 1 & FALSE & 6 & 10: 30729, 40: 22064, 50: 886,
+30: 186 \\
+country\_of\_departure & 0 & 1 & FALSE & 102 & CN: 24956, JP: 6255, US:
+5517, DE: 2223 \\
+country\_of\_origin & 0 & 1 & FALSE & 119 & CN: 27486, JP: 5172, US:
+4526, KR: 2328 \\
+tax\_type & 0 & 1 & FALSE & 49 & A: 20367, C: 11245, FCN: 10569, FEU:
+3442 \\
+country\_of\_origin\_indicator & 0 & 1 & FALSE & 6 & E: 15269, G: 12374,
+Y: 11890, B: 7750 \\
+fraud & 0 & 1 & FALSE & 2 & 0: 42347, 1: 11653 \\
+critical\_fraud & 0 & 1 & FALSE & 3 & 0: 42347, 1: 11108, 2: 545 \\
+\end{longtable}
+
+\textbf{Variable type: numeric}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1220}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0813}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1138}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0976}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0976}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0732}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0976}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0732}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0894}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1057}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0488}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+skim\_variable
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+n\_missing
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+complete\_rate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+mean
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+sd
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p0
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p25
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p50
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p75
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p100
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+hist
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+declaration\_id & 0 & 1 & 55071711.02 & 25965026.44 & 10000192 &
+32567098.50 & 54992279 & 77471991.0 & 99999806.0 & ▇▇▇▇▇ \\
+hs6\_code & 0 & 1 & 617202.74 & 261539.36 & 10129 & 392690.00 & 630790 &
+851829.0 & 970600.0 & ▂▅▂▅▇ \\
+tax\_rate & 0 & 1 & 7.43 & 26.71 & 0 & 0.00 & 5 & 8.0 & 754.3 & ▇▁▁▁▁ \\
+net\_mass & 0 & 1 & 26741.32 & 665943.52 & 0 & 9.40 & 95 & 1532.0 &
+60025000.0 & ▇▁▁▁▁ \\
+item\_price & 0 & 1 & 3512240.65 & 54052799.99 & 0 & 507.14 & 9672 &
+233824.5 & 7045681618.1 & ▇▁▁▁▁ \\
+\end{longtable}
+
+\subsubsection{Imputation de données}\label{imputation-de-donnuxe9es}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df }\OtherTok{\textless{}{-}}\NormalTok{ df}\SpecialCharTok{|\textgreater{}}
+\FunctionTok{group\_by}\NormalTok{(importer\_id)}\SpecialCharTok{|\textgreater{}}
+\FunctionTok{fill}\NormalTok{(seller\_id, }\AttributeTok{.direction=}\StringTok{"down"}\NormalTok{)}\SpecialCharTok{|\textgreater{}}
+\FunctionTok{fill}\NormalTok{(seller\_id, }\AttributeTok{.direction=}\StringTok{"up"}\NormalTok{)}\SpecialCharTok{|\textgreater{}}
+\FunctionTok{ungroup}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Valeur uniques}\label{valeur-uniques}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{distinct}\NormalTok{(declaration\_id, }\AttributeTok{.keep\_all =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 54,000 x 22
+##    declaration_id date       office_id process_type import_type import_use
+##             <int> <date>     <fct>     <fct>        <fct>       <fct>     
+##  1       97061800 2020-01-01 30        B            11          21        
+##  2       85945189 2020-01-01 40        B            11          21        
+##  3       77854751 2020-01-01 20        B            11          21        
+##  4       46925060 2020-01-01 40        B            11          21        
+##  5       34131149 2020-01-01 20        B            11          21        
+##  6       38459034 2020-01-01 40        B            11          21        
+##  7       69602841 2020-01-01 40        B            11          21        
+##  8       94070719 2020-01-01 10        B            80          26        
+##  9       28079013 2020-01-01 13        B            11          21        
+## 10       66853714 2020-01-01 30        B            11          21        
+## # i 53,990 more rows
+## # i 16 more variables: payment_type <fct>, mode_of_transport <fct>,
+## #   declarant_id <chr>, importer_id <chr>, seller_id <chr>, courier_id <chr>,
+## #   hs6_code <int>, country_of_departure <fct>, country_of_origin <fct>,
+## #   tax_rate <dbl>, tax_type <fct>, country_of_origin_indicator <fct>,
+## #   net_mass <dbl>, item_price <dbl>, fraud <fct>, critical_fraud <fct>
+\end{verbatim}
+
+\subsection{Exploration des données}\label{exploration-des-donnuxe9es}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{filter}\NormalTok{(country\_of\_departure }\SpecialCharTok{==} \StringTok{"CN"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 24,956 x 22
+##    declaration_id date       office_id process_type import_type import_use
+##             <int> <date>     <fct>     <fct>        <fct>       <fct>     
+##  1       85945189 2020-01-01 40        B            11          21        
+##  2       77854751 2020-01-01 20        B            11          21        
+##  3       94070719 2020-01-01 10        B            80          26        
+##  4       66853714 2020-01-01 30        B            11          21        
+##  5       14879976 2020-01-01 30        B            11          21        
+##  6       43035997 2020-01-01 30        B            11          21        
+##  7       55920693 2020-01-01 50        B            11          21        
+##  8       57409866 2020-01-01 30        B            11          21        
+##  9       24077377 2020-01-01 20        B            83          15        
+## 10       19201172 2020-01-01 40        B            11          21        
+## # i 24,946 more rows
+## # i 16 more variables: payment_type <fct>, mode_of_transport <fct>,
+## #   declarant_id <chr>, importer_id <chr>, seller_id <chr>, courier_id <chr>,
+## #   hs6_code <int>, country_of_departure <fct>, country_of_origin <fct>,
+## #   tax_rate <dbl>, tax_type <fct>, country_of_origin_indicator <fct>,
+## #   net_mass <dbl>, item_price <dbl>, fraud <fct>, critical_fraud <fct>
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{filter}\NormalTok{(country\_of\_departure }\SpecialCharTok{==} \StringTok{"CN"} \SpecialCharTok{\&}\NormalTok{ date }\SpecialCharTok{==} \StringTok{"2020{-}01{-}02"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 94 x 22
+##    declaration_id date       office_id process_type import_type import_use
+##             <int> <date>     <fct>     <fct>        <fct>       <fct>     
+##  1       38525083 2020-01-02 40        B            11          21        
+##  2       83743051 2020-01-02 40        B            15          21        
+##  3       63617737 2020-01-02 40        B            11          21        
+##  4       32708224 2020-01-02 40        B            94          21        
+##  5       94748548 2020-01-02 20        B            11          21        
+##  6       57728656 2020-01-02 40        B            11          21        
+##  7       46824398 2020-01-02 10        B            11          21        
+##  8       93188371 2020-01-02 40        B            11          21        
+##  9       27330422 2020-01-02 40        B            11          21        
+## 10       73045847 2020-01-02 20        B            11          21        
+## # i 84 more rows
+## # i 16 more variables: payment_type <fct>, mode_of_transport <fct>,
+## #   declarant_id <chr>, importer_id <chr>, seller_id <chr>, courier_id <chr>,
+## #   hs6_code <int>, country_of_departure <fct>, country_of_origin <fct>,
+## #   tax_rate <dbl>, tax_type <fct>, country_of_origin_indicator <fct>,
+## #   net_mass <dbl>, item_price <dbl>, fraud <fct>, critical_fraud <fct>
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(date),country\_of\_origin)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 54,000 x 22
+##    declaration_id date       office_id process_type import_type import_use
+##             <int> <date>     <fct>     <fct>        <fct>       <fct>     
+##  1       15173286 2021-06-30 20        B            11          21        
+##  2       63276208 2021-06-30 20        B            11          21        
+##  3       80547331 2021-06-30 20        B            11          21        
+##  4       34207938 2021-06-30 40        B            83          28        
+##  5       90779305 2021-06-30 40        B            71          21        
+##  6       61954274 2021-06-30 40        B            11          21        
+##  7       63354936 2021-06-30 16        B            11          21        
+##  8       65608833 2021-06-30 80        B            11          21        
+##  9       33037117 2021-06-30 30        B            11          21        
+## 10       60076305 2021-06-30 20        B            11          21        
+## # i 53,990 more rows
+## # i 16 more variables: payment_type <fct>, mode_of_transport <fct>,
+## #   declarant_id <chr>, importer_id <chr>, seller_id <chr>, courier_id <chr>,
+## #   hs6_code <int>, country_of_departure <fct>, country_of_origin <fct>,
+## #   tax_rate <dbl>, tax_type <fct>, country_of_origin_indicator <fct>,
+## #   net_mass <dbl>, item_price <dbl>, fraud <fct>, critical_fraud <fct>
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{select}\NormalTok{(critical\_fraud, office\_id, import\_type, payment\_type)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 54,000 x 4
+##    critical_fraud office_id import_type payment_type
+##    <fct>          <fct>     <fct>       <fct>       
+##  1 0              30        11          11          
+##  2 0              40        11          11          
+##  3 0              20        11          11          
+##  4 0              40        11          43          
+##  5 0              20        11          11          
+##  6 1              40        11          11          
+##  7 0              40        11          43          
+##  8 0              10        80          11          
+##  9 0              13        11          11          
+## 10 0              30        11          11          
+## # i 53,990 more rows
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{rename}\NormalTok{(}\AttributeTok{total\_mass =}\NormalTok{ net\_mass)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 54,000 x 22
+##    declaration_id date       office_id process_type import_type import_use
+##             <int> <date>     <fct>     <fct>        <fct>       <fct>     
+##  1       97061800 2020-01-01 30        B            11          21        
+##  2       85945189 2020-01-01 40        B            11          21        
+##  3       77854751 2020-01-01 20        B            11          21        
+##  4       46925060 2020-01-01 40        B            11          21        
+##  5       34131149 2020-01-01 20        B            11          21        
+##  6       38459034 2020-01-01 40        B            11          21        
+##  7       69602841 2020-01-01 40        B            11          21        
+##  8       94070719 2020-01-01 10        B            80          26        
+##  9       28079013 2020-01-01 13        B            11          21        
+## 10       66853714 2020-01-01 30        B            11          21        
+## # i 53,990 more rows
+## # i 16 more variables: payment_type <fct>, mode_of_transport <fct>,
+## #   declarant_id <chr>, importer_id <chr>, seller_id <chr>, courier_id <chr>,
+## #   hs6_code <int>, country_of_departure <fct>, country_of_origin <fct>,
+## #   tax_rate <dbl>, tax_type <fct>, country_of_origin_indicator <fct>,
+## #   total_mass <dbl>, item_price <dbl>, fraud <fct>, critical_fraud <fct>
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{count}\NormalTok{(country\_of\_departure, country\_of\_origin, }\AttributeTok{sort =} \ConstantTok{FALSE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 764 x 3
+##    country_of_departure country_of_origin     n
+##    <fct>                <fct>             <int>
+##  1 AE                   AE                   33
+##  2 AE                   CN                    3
+##  3 AE                   EG                    2
+##  4 AE                   ES                    5
+##  5 AE                   FR                    2
+##  6 AE                   IN                    5
+##  7 AE                   IT                    6
+##  8 AE                   JO                   14
+##  9 AE                   KR                   15
+## 10 AE                   MA                    5
+## # i 754 more rows
+\end{verbatim}
+
+\subsection{Visualisation}\label{visualisation}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df}\SpecialCharTok{|\textgreater{}}
+\FunctionTok{mutate}\NormalTok{(}\AttributeTok{year =}\NormalTok{ lubridate}\SpecialCharTok{::}\FunctionTok{year}\NormalTok{(date)) }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{mutate}\NormalTok{(}\AttributeTok{month =}\NormalTok{ lubridate}\SpecialCharTok{::}\FunctionTok{month}\NormalTok{(date)) }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{group\_by}\NormalTok{(year, month)}\SpecialCharTok{|\textgreater{}}
+\FunctionTok{summarize}\NormalTok{(}\AttributeTok{count=}\FunctionTok{n}\NormalTok{())}\SpecialCharTok{|\textgreater{}}
+\FunctionTok{mutate}\NormalTok{(}\AttributeTok{ym =}\NormalTok{ lubridate}\SpecialCharTok{::}\FunctionTok{make\_date}\NormalTok{(year, month)) }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{ym, }\AttributeTok{y=}\NormalTok{count)) }\SpecialCharTok{+}
+\FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{stat=}\StringTok{"identity"}\NormalTok{) }\SpecialCharTok{+}
+\FunctionTok{theme\_bw}\NormalTok{() }\SpecialCharTok{+}
+\FunctionTok{labs}\NormalTok{(}\AttributeTok{x =} \StringTok{"time"}\NormalTok{,}
+\AttributeTok{y =} \StringTok{"nombre de declaration"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `summarise()` has grouped output by 'year'. You can override using the
+## `.groups` argument.
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{test_files/figure-latex/unnamed-chunk-14-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df}\SpecialCharTok{|\textgreater{}}
+\FunctionTok{mutate}\NormalTok{(}\AttributeTok{year =}\NormalTok{ lubridate}\SpecialCharTok{::}\FunctionTok{year}\NormalTok{(date)) }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{mutate}\NormalTok{(}\AttributeTok{month =}\NormalTok{ lubridate}\SpecialCharTok{::}\FunctionTok{month}\NormalTok{(date)) }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{group\_by}\NormalTok{(year, month)}\SpecialCharTok{|\textgreater{}}
+\FunctionTok{summarize}\NormalTok{(}\AttributeTok{count=}\FunctionTok{n}\NormalTok{())}\SpecialCharTok{|\textgreater{}}
+\FunctionTok{mutate}\NormalTok{(}\AttributeTok{ym =}\NormalTok{ lubridate}\SpecialCharTok{::}\FunctionTok{make\_date}\NormalTok{(year, month)) }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{ym, }\AttributeTok{y=}\NormalTok{count)) }\SpecialCharTok{+}
+\FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{stat=}\StringTok{"identity"}\NormalTok{) }\SpecialCharTok{+}
+\FunctionTok{theme\_bw}\NormalTok{() }\SpecialCharTok{+}
+\FunctionTok{labs}\NormalTok{(}\AttributeTok{x =} \StringTok{"time"}\NormalTok{,}
+\AttributeTok{y =} \StringTok{"nombre de declaration"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `summarise()` has grouped output by 'year'. You can override using the
+## `.groups` argument.
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{test_files/figure-latex/unnamed-chunk-15-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df}\SpecialCharTok{|\textgreater{}}
+\FunctionTok{group\_by}\NormalTok{(office\_id)}\SpecialCharTok{|\textgreater{}}
+\FunctionTok{summarize}\NormalTok{(}\AttributeTok{n =} \FunctionTok{n}\NormalTok{()) }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(n))}\SpecialCharTok{|\textgreater{}}
+\FunctionTok{mutate}\NormalTok{(}\AttributeTok{freq =}\NormalTok{ n }\SpecialCharTok{*} \DecValTok{100}\SpecialCharTok{/} \FunctionTok{sum}\NormalTok{(n))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 43 x 3
+##    office_id     n   freq
+##    <fct>     <int>  <dbl>
+##  1 40        19860 36.8  
+##  2 20        16520 30.6  
+##  3 30         8642 16.0  
+##  4 16         2802  5.19 
+##  5 13         1380  2.56 
+##  6 10          901  1.67 
+##  7 33          891  1.65 
+##  8 39          474  0.878
+##  9 62          400  0.741
+## 10 80          281  0.520
+## # i 33 more rows
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+  \CommentTok{\# If not installed, install the package}
+\ControlFlowTok{if}\NormalTok{ (}\SpecialCharTok{!}\FunctionTok{requireNamespace}\NormalTok{(}\StringTok{"rnaturalearth"}\NormalTok{, }\AttributeTok{quietly =} \ConstantTok{TRUE}\NormalTok{)) \{}
+  \FunctionTok{install.packages}\NormalTok{(}\StringTok{"rnaturalearth"}\NormalTok{)}
+\NormalTok{\}}
+
+\ControlFlowTok{if}\NormalTok{ (}\SpecialCharTok{!}\FunctionTok{requireNamespace}\NormalTok{(}\StringTok{"rnaturalearthdata"}\NormalTok{, }\AttributeTok{quietly =} \ConstantTok{TRUE}\NormalTok{)) \{}
+  \FunctionTok{install.packages}\NormalTok{(}\StringTok{"rnaturalearthdata"}\NormalTok{)}
+\NormalTok{\}}
+
+\FunctionTok{library}\NormalTok{(}\StringTok{"rnaturalearth"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: le package 'rnaturalearth' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(}\StringTok{"rnaturalearthdata"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: le package 'rnaturalearthdata' a été compilé avec la version R 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## 
+## Attachement du package : 'rnaturalearthdata'
+\end{verbatim}
+
+\begin{verbatim}
+## L'objet suivant est masqué depuis 'package:rnaturalearth':
+## 
+##     countries110
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df1 }\OtherTok{\textless{}{-}}\NormalTok{ df}\SpecialCharTok{|\textgreater{}}
+\FunctionTok{mutate}\NormalTok{(}\AttributeTok{country\_of\_departure =} \FunctionTok{if\_else}\NormalTok{(country\_of\_departure}\SpecialCharTok{==}\StringTok{"ZZ"}\NormalTok{, }\StringTok{"US"}\NormalTok{,}
+\NormalTok{country\_of\_departure)) }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{group\_by}\NormalTok{(country\_of\_departure)}\SpecialCharTok{|\textgreater{}}
+\FunctionTok{summarize}\NormalTok{(}\AttributeTok{declaration =} \FunctionTok{n}\NormalTok{())}
+\NormalTok{world }\OtherTok{\textless{}{-}} \FunctionTok{ne\_countries}\NormalTok{(}\AttributeTok{scale =} \StringTok{"medium"}\NormalTok{, }\AttributeTok{returnclass =} \StringTok{"sf"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{left\_join}\NormalTok{(df1, }\AttributeTok{by =} \FunctionTok{join\_by}\NormalTok{(iso\_a2 }\SpecialCharTok{==}\NormalTok{ country\_of\_departure))}
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ world) }\SpecialCharTok{+}
+\FunctionTok{geom\_sf}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{fill =}\NormalTok{ declaration)) }\SpecialCharTok{+}
+\FunctionTok{scale\_fill\_viridis\_c}\NormalTok{(}\AttributeTok{option =} \StringTok{"D"}\NormalTok{, }\AttributeTok{direction =} \SpecialCharTok{{-}}\DecValTok{1}\NormalTok{, }\AttributeTok{na.value =} \StringTok{"white"}\NormalTok{) }\SpecialCharTok{+}
+\FunctionTok{theme\_light}\NormalTok{() }\SpecialCharTok{+}
+\FunctionTok{xlab}\NormalTok{(}\StringTok{"Longitude"}\NormalTok{) }\SpecialCharTok{+} \FunctionTok{ylab}\NormalTok{(}\StringTok{"Latitude"}\NormalTok{) }\SpecialCharTok{+}
+\FunctionTok{ggtitle}\NormalTok{(}\StringTok{"World map"}\NormalTok{, }\AttributeTok{subtitle =} \FunctionTok{paste0}\NormalTok{(}\StringTok{"("}\NormalTok{, }\FunctionTok{length}\NormalTok{(}\FunctionTok{unique}\NormalTok{(world}\SpecialCharTok{$}\NormalTok{name)), }\StringTok{" countries)"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{test_files/figure-latex/unnamed-chunk-17-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df}\SpecialCharTok{|\textgreater{}}
+\FunctionTok{mutate}\NormalTok{(}\AttributeTok{item\_price =}\NormalTok{ item\_price }\SpecialCharTok{+} \DecValTok{1}\NormalTok{)}\SpecialCharTok{|\textgreater{}}
+\FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{item\_price, }\AttributeTok{y=}\NormalTok{..density..)) }\SpecialCharTok{+}
+\FunctionTok{geom\_histogram}\NormalTok{(}\AttributeTok{bins =} \DecValTok{100}\NormalTok{) }\SpecialCharTok{+}
+\FunctionTok{geom\_density}\NormalTok{(}\AttributeTok{size =} \DecValTok{1}\NormalTok{, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{, }\AttributeTok{color =} \StringTok{"red"}\NormalTok{) }\SpecialCharTok{+}
+\FunctionTok{scale\_x\_log10}\NormalTok{(}
+\AttributeTok{breaks =}\NormalTok{ scales}\SpecialCharTok{::}\FunctionTok{trans\_breaks}\NormalTok{(}\StringTok{"log10"}\NormalTok{, }\ControlFlowTok{function}\NormalTok{(x) }\DecValTok{10}\SpecialCharTok{\^{}}\NormalTok{x),}
+\AttributeTok{labels =}\NormalTok{ scales}\SpecialCharTok{::}\FunctionTok{trans\_format}\NormalTok{(}\StringTok{"log10"}\NormalTok{, scales}\SpecialCharTok{::}\FunctionTok{math\_format}\NormalTok{(}\DecValTok{10}\SpecialCharTok{\^{}}\NormalTok{.x))) }\SpecialCharTok{+}
+\FunctionTok{theme\_light}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+## i Please use `linewidth` instead.
+## This warning is displayed once every 8 hours.
+## Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
+## generated.
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: The dot-dot notation (`..density..`) was deprecated in ggplot2 3.4.0.
+## i Please use `after_stat(density)` instead.
+## This warning is displayed once every 8 hours.
+## Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
+## generated.
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{test_files/figure-latex/unnamed-chunk-18-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df}\SpecialCharTok{|\textgreater{}}
+\FunctionTok{group\_by}\NormalTok{(critical\_fraud)}\SpecialCharTok{|\textgreater{}}
+\FunctionTok{summarize}\NormalTok{(}\AttributeTok{n =} \FunctionTok{n}\NormalTok{()) }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{mutate}\NormalTok{(}\AttributeTok{freq =}\NormalTok{ n }\SpecialCharTok{*} \DecValTok{100}\SpecialCharTok{/} \FunctionTok{sum}\NormalTok{(n))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 3 x 3
+##   critical_fraud     n  freq
+##   <fct>          <int> <dbl>
+## 1 0              42347 78.4 
+## 2 1              11108 20.6 
+## 3 2                545  1.01
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df}\SpecialCharTok{|\textgreater{}}
+\FunctionTok{group\_by}\NormalTok{(critical\_fraud)}\SpecialCharTok{|\textgreater{}}
+\FunctionTok{summarize}\NormalTok{(}\AttributeTok{n =} \FunctionTok{n}\NormalTok{()) }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\StringTok{""}\NormalTok{, }\AttributeTok{y=}\NormalTok{n, }\AttributeTok{fill=}\NormalTok{critical\_fraud)) }\SpecialCharTok{+}
+\FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{stat=}\StringTok{"identity"}\NormalTok{, }\AttributeTok{width=}\DecValTok{1}\NormalTok{) }\SpecialCharTok{+}
+\FunctionTok{coord\_polar}\NormalTok{(}\StringTok{"y"}\NormalTok{, }\AttributeTok{start=}\DecValTok{0}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{test_files/figure-latex/unnamed-chunk-20-1.pdf}}
+
+\subsection{Modélisation des
+données}\label{moduxe9lisation-des-donnuxe9es}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{sp\_df }\OtherTok{\textless{}{-}}\NormalTok{ df }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{mutate}\NormalTok{(}\AttributeTok{hscode =}\NormalTok{ hs6\_code}\SpecialCharTok{\%/\%}\DecValTok{10000}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+
+\CommentTok{\#select({-}any\_of(c("importer\_id", "seller\_id", "date", "hs6\_code", "courier\_id"))) |\textgreater{}}
+
+\FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\FunctionTok{any\_of}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"declarant\_id"}\NormalTok{, }\StringTok{"importer\_id"}\NormalTok{, }\StringTok{"seller\_id"}\NormalTok{, }\StringTok{"date"}\NormalTok{, }\StringTok{"hs6\_code"}\NormalTok{, }\StringTok{"courier\_id"}\NormalTok{))) }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{initial\_split}\NormalTok{(}\AttributeTok{prop =} \FloatTok{0.8}\NormalTok{)}
+\NormalTok{sp\_df}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## <Training/Testing/Total>
+## <43200/10800/54000>
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{train\_df }\OtherTok{\textless{}{-}}\NormalTok{ sp\_df }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{training}\NormalTok{()}
+\NormalTok{test\_df }\OtherTok{\textless{}{-}}\NormalTok{ sp\_df }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{testing}\NormalTok{()}
+\NormalTok{train\_df }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{group\_by}\NormalTok{(critical\_fraud)}\SpecialCharTok{|\textgreater{}}
+\FunctionTok{summarize}\NormalTok{(}\AttributeTok{n =} \FunctionTok{n}\NormalTok{()) }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{mutate}\NormalTok{(}\AttributeTok{freq =}\NormalTok{ n }\SpecialCharTok{*} \DecValTok{100}\SpecialCharTok{/} \FunctionTok{sum}\NormalTok{(n))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 3 x 3
+##   critical_fraud     n  freq
+##   <fct>          <int> <dbl>
+## 1 0              33854 78.4 
+## 2 1               8912 20.6 
+## 3 2                434  1.00
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{test\_df }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{group\_by}\NormalTok{(critical\_fraud)}\SpecialCharTok{|\textgreater{}}
+\FunctionTok{summarize}\NormalTok{(}\AttributeTok{n =} \FunctionTok{n}\NormalTok{()) }\SpecialCharTok{|\textgreater{}}
+\FunctionTok{mutate}\NormalTok{(}\AttributeTok{freq =}\NormalTok{ n }\SpecialCharTok{*} \DecValTok{100}\SpecialCharTok{/} \FunctionTok{sum}\NormalTok{(n))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 3 x 3
+##   critical_fraud     n  freq
+##   <fct>          <int> <dbl>
+## 1 0               8493 78.6 
+## 2 1               2196 20.3 
+## 3 2                111  1.03
+\end{verbatim}
+
+\end{document}
